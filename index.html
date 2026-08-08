@@ -762,15 +762,16 @@
                 vCtx.lineTo(ax, cy + signY * sz);
                 vCtx.stroke();
 
-                // Draw Angle Arc
+                // Draw Angle Arc (always from X+ counter-clockwise)
                 const rArc = 22;
                 const thetaRad = Math.atan2(-ay + cy, ax - cx);
+                const mathAngle = thetaRad < 0 ? thetaRad + 2 * Math.PI : thetaRad;
                 const startAngle = 0;
-                const endAngle = -thetaRad;
+                const endAngle = -mathAngle;
                 vCtx.strokeStyle = "#436600";
                 vCtx.lineWidth = 1.5;
                 vCtx.beginPath();
-                vCtx.arc(cx, cy, rArc, startAngle, endAngle, thetaRad < 0);
+                vCtx.arc(cx, cy, rArc, startAngle, endAngle, true);
                 vCtx.stroke();
 
                 // Draw Vector A (Blue)
